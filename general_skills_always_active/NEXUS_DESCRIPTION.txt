@@ -1,0 +1,49 @@
+[size=5][b]General Skills Always Active[/b][/size]
+
+Tired of wasting skill slots on General skills? This mod makes every skill from the [b]General[/b] tree active the moment you learn it. No slot needed.
+
+[b]Combat, Signs and Alchemy skills are untouched[/b]: they still have to be placed in a skill slot to work, exactly like vanilla.
+
+[size=4][b]Features[/b][/size]
+[list]
+[*]General skills take effect as soon as you buy them, and leveling them up works too
+[*]They no longer take up skill slots, leaving all your slots for Combat, Signs and Alchemy
+[*]Only the General tree is affected. Everything else is vanilla
+[*]Safe to install mid-playthrough: General skills you already had in slots are moved out and become automatic
+[*]Resetting your skills (e.g. Potion of Clearance) removes the bonuses correctly
+[*]Does not replace vanilla script files (uses @wrapMethod / @addMethod), so it should not need merging
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]The Witcher 3: Wild Hunt with the Next-Gen update (script annotations support)
+[/list]
+
+[size=4][b]Installation[/b][/size]
+[list=1]
+[*]Open your game folder, for example [i]...\steamapps\common\The Witcher 3\[/i]
+[*]If there is no [b]mods[/b] folder, create one
+[*]Copy the [b]modGeneralSkillsAlwaysActive[/b] folder into [b]mods[/b]. You should end up with:
+[i]The Witcher 3\mods\modGeneralSkillsAlwaysActive\content\scripts\local\general_skills_always_active.ws[/i]
+[*]Start the game
+[/list]
+If you use other mods that edit the same scripts, run Script Merger after installing. In most cases no merge is needed.
+
+[size=4][b]Uninstallation[/b][/size]
+General skill bonuses are added to your character and stored in the save file, so please remove the mod in this order:
+[list=1]
+[*][b]With the mod still installed[/b], load your save and reset your skills (for example with a Potion of Clearance). This removes all General skill bonuses cleanly and refunds your skill points
+[*]Save the game and exit
+[*]Delete the [b]modGeneralSkillsAlwaysActive[/b] folder from [i]The Witcher 3\mods\[/i]
+[*]Start the game, spend your points again and place General skills in slots as usual
+[/list]
+[color=#ff6666][b]Warning:[/b][/color] if you delete the mod without resetting your skills first, the bonuses of the General skills you had learned stay on the character and the game will not let you remove them normally.
+
+[size=4][b]Compatibility[/b][/size]
+The mod wraps these methods of W3PlayerAbilityManager: IsSkillEquipped, EquipSkill, AddSkillInternal, ResetCharacterDev and NGEFixSkillPoints, plus OnSpawned and OnPlayerTickTimer of W3PlayerWitcher. Other mods that use @wrapMethod on them will stack with this one. Mods that fully replace those functions through Script Merger may need a manual merge.
+
+[size=4][b]Notes[/b][/size]
+[list]
+[*]Dragging a General skill into a slot does nothing, since it is not needed
+[*]The mod saves one fact per General skill (gsaa_applied_<skill>) to make sure a bonus is never applied twice
+[/list]

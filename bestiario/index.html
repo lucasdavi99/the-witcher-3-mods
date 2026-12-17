@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bestiário — The Witcher 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Barlow+Semi+Condensed:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d0c0b; --bg2:#151311; --panel:#1a1714; --panel2:#211d19;
+  --line:#3a3228; --gold:#c8a96a; --gold-hi:#ecd9a4; --gold-dim:#8a7648;
+  --text:#c9c1b3; --text-dim:#8c8477; --blood:#8c1f1a; --blood-hi:#c0392b;
+  --silver:#b9c3c9;
+  --serif:"Cinzel","Trajan Pro","Palatino Linotype",Georgia,serif;
+  --sans:"Barlow Semi Condensed","PF DIN Text Cond Pro","Segoe UI",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.55;
+  min-height:100vh;
+  background-image:
+    radial-gradient(ellipse at 50% -10%,rgba(200,169,106,.10),transparent 55%),
+    radial-gradient(ellipse at 50% 120%,rgba(140,31,26,.10),transparent 50%),
+    repeating-linear-gradient(45deg,rgba(255,255,255,.012) 0 2px,transparent 2px 5px);
+  background-attachment:fixed;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;box-shadow:inset 0 0 220px 40px #000;z-index:50}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+/* ---------- Cabeçalho ---------- */
+header.top{text-align:center;padding:46px 20px 26px;position:relative}
+.eyebrow{font-family:var(--serif);letter-spacing:.5em;font-size:12px;color:var(--gold-dim);text-transform:uppercase}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,64px);letter-spacing:.12em;color:var(--gold-hi);
+   text-transform:uppercase;margin:8px 0 4px;text-shadow:0 0 30px rgba(200,169,106,.25),0 2px 0 #000}
+.sub{color:var(--text-dim);font-style:italic;font-size:16px}
+.divider{display:flex;align-items:center;justify-content:center;gap:14px;margin:20px auto 0;max-width:560px}
+.divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+.divider i{width:9px;height:9px;transform:rotate(45deg);border:1px solid var(--gold);background:var(--bg)}
+
+/* ---------- Barra de busca / filtros ---------- */
+.bar{position:sticky;top:0;z-index:20;background:linear-gradient(#0d0c0bf5,#0d0c0be8);backdrop-filter:blur(6px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 20px}
+.bar-in{max-width:1400px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+.search{flex:1 1 260px;position:relative}
+.search input{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--gold-hi);padding:10px 14px 10px 40px;
+  font:inherit;font-size:17px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold-dim),0 0 18px rgba(200,169,106,.15)}
+.search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:var(--gold-dim);fill:none;stroke-width:2}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-family:var(--serif);font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:7px 12px;border:1px solid var(--line);color:var(--text-dim);
+  background:var(--panel);transition:.18s;white-space:nowrap}
+.chip:hover{color:var(--gold-hi);border-color:var(--gold-dim)}
+.chip.on{color:#0d0c0b;background:var(--gold);border-color:var(--gold)}
+.chip .n{opacity:.65;margin-left:6px;font-family:var(--sans);letter-spacing:0}
+.opts{display:flex;gap:6px;align-items:center;color:var(--text-dim);font-size:14px}
+.opts select{background:var(--panel);color:var(--gold);border:1px solid var(--line);padding:7px 8px;font:inherit;outline:none}
+
+/* ---------- Grade ---------- */
+main{max-width:1400px;margin:0 auto;padding:30px 20px 80px}
+.cat-h{display:flex;align-items:center;gap:18px;margin:38px 0 18px}
+.cat-h h2{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+.cat-h .ln{flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.cat-h .ct{color:var(--text-dim);font-size:14px;letter-spacing:.1em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.card{position:relative;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);cursor:pointer;
+  overflow:hidden;text-align:left;transition:transform .25s,border-color .25s,box-shadow .25s;display:block;width:100%}
+.card::before{content:"";position:absolute;inset:4px;border:1px solid rgba(200,169,106,.12);pointer-events:none;z-index:2;transition:.25s}
+.card:hover,.card:focus-visible{transform:translateY(-4px);border-color:var(--gold-dim);box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 24px rgba(200,169,106,.12);outline:none}
+.card:hover::before{border-color:rgba(200,169,106,.5)}
+.pic{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:14px 10px 0;position:relative;
+  background:radial-gradient(ellipse at 50% 75%,rgba(200,169,106,.16),transparent 65%),radial-gradient(ellipse at 50% 100%,#000,transparent 70%)}
+.pic img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(0,0,0,.7));transition:transform .35s}
+.card:hover .pic img{transform:scale(1.06)}
+.cap{padding:11px 14px 13px;border-top:1px solid var(--line);background:rgba(0,0,0,.25)}
+.cap b{display:block;font-family:var(--serif);font-weight:600;font-size:14.5px;letter-spacing:.06em;color:var(--gold-hi);line-height:1.25}
+.cap span{font-size:13px;color:var(--text-dim);letter-spacing:.04em}
+.tag{position:absolute;top:10px;left:10px;z-index:3;font-family:var(--serif);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
+  padding:3px 7px;background:rgba(13,12,11,.85);border:1px solid var(--blood);color:#e08a82}
+.tag.dlc{border-color:var(--gold-dim);color:var(--gold)}
+.tag.dlc + .tag{top:34px}
+.empty{text-align:center;padding:80px 0;color:var(--text-dim);font-family:var(--serif);letter-spacing:.2em;display:none}
+
+/* ---------- Detalhe (estilo diário do jogo) ---------- */
+.ov{position:fixed;inset:0;z-index:100;display:none;background:rgba(5,4,4,.88);backdrop-filter:blur(3px)}
+.ov.open{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{position:absolute;inset:3vh 3vw;max-width:1280px;margin:auto;background:
+   radial-gradient(ellipse at 30% 50%,rgba(200,169,106,.10),transparent 60%),linear-gradient(180deg,#1b1815,#110f0d);
+  border:1px solid var(--gold-dim);box-shadow:0 0 0 5px #0d0c0b,0 0 0 6px var(--line),0 30px 90px #000;display:grid;grid-template-columns:minmax(260px,42%) 1fr;overflow:hidden}
+.sheet::before{content:"";position:absolute;inset:7px;border:1px solid rgba(200,169,106,.18);pointer-events:none;z-index:5}
+.art{position:relative;display:flex;align-items:center;justify-content:center;padding:36px 24px 28px;border-right:1px solid var(--line);
+  background:radial-gradient(ellipse at 50% 60%,rgba(200,169,106,.22),transparent 62%),radial-gradient(ellipse at 50% 100%,#000,transparent 65%)}
+.art img{max-width:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 18px 24px rgba(0,0,0,.8));animation:rise .5s}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.97)}}
+.info{overflow-y:auto;padding:38px 44px 44px;scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent}
+.kick{font-family:var(--serif);font-size:12px;letter-spacing:.34em;color:var(--gold-dim);text-transform:uppercase}
+.info h3{font-family:var(--serif);font-weight:600;font-size:clamp(26px,3.2vw,40px);letter-spacing:.08em;color:var(--gold-hi);text-transform:uppercase;margin:6px 0 14px;line-height:1.15}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.meta .tag{position:static}
+.sec{font-family:var(--serif);font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:28px 0 12px;display:flex;align-items:center;gap:14px}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--gold-dim),transparent)}
+.txt p{margin-bottom:14px;font-size:18px;color:#d3cabb}
+.txt p i{color:var(--gold-hi);font-family:Georgia,serif;font-size:17.5px}
+.txt .quote{border-left:2px solid var(--gold-dim);padding-left:16px;margin-bottom:18px}
+.weak{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.w{display:flex;align-items:center;gap:10px;padding:9px 12px;background:rgba(0,0,0,.3);border:1px solid var(--line)}
+.w .ic{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid var(--gold-dim);transform:rotate(45deg);font-size:0}
+.w .ic svg{transform:rotate(-45deg);width:16px;height:16px}
+.w small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--text-dim);line-height:1.1}
+.w span{font-size:16px;color:var(--gold-hi);line-height:1.2}
+.t-oleo .ic{border-color:#8f7a3a}.t-bomba .ic{border-color:#a0542c}.t-pocao .ic{border-color:#2f7d5b}.t-sinal .ic{border-color:#4b78b5}
+.nav{position:absolute;bottom:20px;right:28px;display:flex;gap:8px;z-index:6}
+.nav button,.close{width:42px;height:42px;border:1px solid var(--gold-dim);background:rgba(13,12,11,.9);color:var(--gold);display:grid;place-items:center;transition:.2s}
+.nav button:hover,.close:hover{background:var(--gold);color:#0d0c0b}
+.close{position:absolute;top:16px;right:18px;z-index:6}
+.nav svg,.close svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.counter{position:absolute;bottom:30px;left:30px;z-index:6;font-family:var(--serif);letter-spacing:.2em;color:var(--text-dim);font-size:12px}
+
+footer{text-align:center;color:var(--text-dim);font-size:13px;padding:0 20px 60px;letter-spacing:.04em}
+footer b{color:var(--gold-dim);font-family:var(--serif);letter-spacing:.2em;font-weight:400}
+
+@media (max-width:860px){
+  .sheet{inset:0;grid-template-columns:1fr;grid-template-rows:34vh 1fr}
+  .art{border-right:0;border-bottom:1px solid var(--line);padding:20px}
+  .info{padding:22px 22px 80px}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="eyebrow">The Witcher 3 · Wild Hunt</div>
+  <h1>Bestiário</h1>
+  <div class="sub">Compêndio de monstros do Continente — anotações de Geralt de Rívia</div>
+  <div class="divider"><i></i></div>
+</header>
+
+<div class="bar"><div class="bar-in">
+  <label class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Buscar monstro, fraqueza, óleo…" autocomplete="off">
+  </label>
+  <div class="chips" id="chips"></div>
+  <div class="opts">Origem
+    <select id="src"><option value="">Todas</option></select>
+  </div>
+</div></div>
+
+<main>
+  <div id="list"></div>
+  <div class="empty" id="empty">Nada foi encontrado nos registros</div>
+</main>
+<footer><b id="count"></b><br>Textos e ilustrações extraídos do diário do jogo (versão pt-BR). Projeto de fã, sem fins lucrativos. © CD PROJEKT S.A.</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Detalhes do monstro">
+  <div class="sheet">
+    <button class="close" id="x" aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <div class="art"><img id="dimg" alt=""></div>
+    <div class="info" id="dinfo"></div>
+    <div class="counter" id="dcount"></div>
+    <div class="nav">
+      <button id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="Próximo"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+const D=window.BESTIARIO, $=s=>document.querySelector(s);
+const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const catName=Object.fromEntries(D.cats.map(c=>[c.k,c.n]));
+const ICONS={
+ oleo:'<svg viewBox="0 0 24 24" fill="none" stroke="#d9be72" stroke-width="2"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></svg>',
+ bomba:'<svg viewBox="0 0 24 24" fill="none" stroke="#e08a5a" stroke-width="2"><circle cx="11" cy="14" r="6"/><path d="M15 9l3-3m0-3v3h3"/></svg>',
+ pocao:'<svg viewBox="0 0 24 24" fill="none" stroke="#5fc79a" stroke-width="2"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/></svg>',
+ sinal:'<svg viewBox="0 0 24 24" fill="none" stroke="#7fa9e0" stroke-width="2"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><circle cx="12" cy="12" r="2.5"/></svg>'};
+const KIND={oleo:"Óleo",bomba:"Bomba",pocao:"Poção",sinal:"Sinal"};
+let state={q:"",cat:"",src:"",view:[],cur:-1};
+
+// ----- filtros -----
+const chips=$("#chips");
+function chipHTML(k,n,c){return `<button class="chip${state.cat===k?" on":""}" data-k="${k}">${n}<span class="n">${c}</span></button>`}
+function renderChips(){
+  chips.innerHTML=chipHTML("","Todos",D.items.length)+D.cats.map(c=>chipHTML(c.k,c.n,D.items.filter(i=>i.c===c.k).length)).join("");
+}
+chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;state.cat=b.dataset.k;renderChips();render()};
+$("#src").innerHTML+=Object.entries(D.src).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#src").onchange=e=>{state.src=e.target.value;render()};
+$("#q").oninput=e=>{state.q=norm(e.target.value.trim());render()};
+
+function haystack(i){return norm([i.n,catName[i.c],D.src[i.s],...i.i.map(x=>x[1]),i.d.join(" ").replace(/<[^>]+>/g," ")].join(" "))}
+D.items.forEach(i=>i._h=haystack(i));
+
+function render(){
+  const v=D.items.filter(i=>(!state.cat||i.c===state.cat)&&(!state.src||i.s===state.src)&&(!state.q||state.q.split(/\s+/).every(w=>i._h.includes(w))));
+  state.view=v;
+  let html="";
+  for(const c of D.cats){
+    const L=v.filter(i=>i.c===c.k); if(!L.length)continue;
+    html+=`<section id="c-${c.k}"><div class="cat-h"><h2>${c.n}</h2><div class="ln"></div><div class="ct">${L.length}</div></div><div class="grid">`+
+    L.map(i=>`<button class="card" data-id="${i.id}"><div class="pic">${i.mh?'<span class="tag">Contrato</span>':''}${i.s!=="base"?`<span class="tag dlc"${i.mh?"":' style="top:10px"'}>${D.src[i.s]}</span>`:''}<img loading="lazy" src="img/${i.img}" alt="${i.n}"></div><div class="cap"><b>${i.n}</b><span>${c.n}</span></div></button>`).join("")+`</div></section>`;
+  }
+  $("#list").innerHTML=html;
+  $("#empty").style.display=v.length?"none":"block";
+  $("#count").textContent=`${v.length} de ${D.items.length} registros`;
+}
+$("#list").onclick=e=>{const c=e.target.closest(".card");if(c)open(c.dataset.id)};
+
+// ----- detalhe -----
+function open(id){
+  const idx=state.view.findIndex(i=>i.id===id); if(idx<0)return;
+  state.cur=idx; show(); $("#ov").classList.add("open"); document.body.style.overflow="hidden";
+  history.replaceState(null,"","#"+id);
+}
+function close(){$("#ov").classList.remove("open");document.body.style.overflow="";history.replaceState(null,"",location.pathname+location.search)}
+function show(){
+  const i=state.view[state.cur];
+  const im=$("#dimg");im.style.animation="none";void im.offsetWidth;im.style.animation="";im.src="img/"+i.img;im.alt=i.n;
+  const tags=[i.mh?'<span class="tag">Contrato de Monstro</span>':'',`<span class="tag dlc">${D.src[i.s]}</span>`].join("");
+  const [lore,...rest]=i.d;
+  const weak=i.i.length?`<div class="sec">Vulnerável a</div><div class="weak">${i.i.map(([t,n])=>`<div class="w t-${t}"><div class="ic">${ICONS[t]}</div><div><small>${KIND[t]}</small><span>${n}</span></div></div>`).join("")}</div>`:"";
+  const isQuote=/^<i>/.test(lore);
+  $("#dinfo").innerHTML=`<div class="kick">${catName[i.c]}</div><h3>${i.n}</h3><div class="meta">${tags}</div>
+    <div class="sec">Descrição</div><div class="txt"><p class="${isQuote?"quote":""}">${lore}</p></div>
+    ${rest.length?`<div class="sec">Anotações</div><div class="txt">${rest.map(p=>`<p>${p}</p>`).join("")}</div>`:""}${weak}`;
+  $("#dinfo").scrollTop=0;
+  $("#dcount").textContent=`${state.cur+1} / ${state.view.length}`;
+}
+const step=d=>{const n=state.view.length;state.cur=(state.cur+d+n)%n;show();history.replaceState(null,"","#"+state.view[state.cur].id)};
+$("#x").onclick=close;$("#prev").onclick=()=>step(-1);$("#next").onclick=()=>step(1);
+$("#ov").onclick=e=>{if(e.target.id==="ov")close()};
+addEventListener("keydown",e=>{
+  if(!$("#ov").classList.contains("open"))return;
+  if(e.key==="Escape")close();else if(e.key==="ArrowLeft")step(-1);else if(e.key==="ArrowRight")step(1);
+});
+
+renderChips();render();
+if(location.hash.length>1){const id=decodeURIComponent(location.hash.slice(1));if(D.items.some(i=>i.id===id))open(id)}
+</script>
+</body>
+</html>

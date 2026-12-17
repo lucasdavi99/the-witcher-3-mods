@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body { margin: 0; padding: 0; width: 1920px; height: 1080px; overflow: hidden; background: #0b0d10; }
+  .stage { position: relative; width: 1920px; height: 1080px; font-family: Georgia, "Times New Roman", serif;
+    background:
+      radial-gradient(ellipse 900px 700px at 1350px 540px, rgba(214,160,60,.20), rgba(214,160,60,0) 70%),
+      radial-gradient(ellipse 1400px 900px at 30% 100%, rgba(40,56,70,.55), rgba(0,0,0,0) 70%),
+      linear-gradient(135deg, #0b0d10 0%, #14181d 55%, #0b0d10 100%); }
+  .grain { position:absolute; inset:0; opacity:.07;
+    background-image: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px); }
+  .text { position:absolute; left:130px; top:0; height:1080px; width:900px; display:flex; flex-direction:column; justify-content:center; }
+  .kicker { color:#b8893a; letter-spacing:.42em; font-size:26px; text-transform:uppercase; margin-bottom:34px; }
+  .title { color:#efe6d2; font-size:128px; line-height:1.02; font-weight:700; text-shadow:0 6px 30px rgba(0,0,0,.7); }
+  .title span { color:#e0a93f; }
+  .rule { width:520px; height:3px; margin:44px 0 36px; background:linear-gradient(90deg,#e0a93f,rgba(224,169,63,0)); }
+  .sub { color:#b9b2a2; font-size:44px; font-style:italic; }
+  .tag { position:absolute; left:130px; bottom:70px; color:#6f6a5e; font-size:24px; letter-spacing:.3em; text-transform:uppercase; }
+  svg { position:absolute; left:870px; top:0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="grain"></div>
+  <div class="text">
+    <div class="kicker">The Witcher 3 &middot; Script Mod</div>
+    <div class="title">General Skills<br><span>Always Active</span></div>
+    <div class="rule"></div>
+    <div class="sub">No slots needed.</div>
+  </div>
+  <div class="tag">General tree &middot; Learn it &middot; It works</div>
+
+  <svg width="1050" height="1080" viewBox="-525 -540 1050 1080" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="core" r="1">
+        <stop offset="0" stop-color="#ffe3a0"/>
+        <stop offset=".5" stop-color="#e0a93f"/>
+        <stop offset="1" stop-color="#8a5f1c"/>
+      </radialGradient>
+      <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+        <feGaussianBlur stdDeviation="9" result="b"/>
+        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+    </defs>
+
+    <!-- outer rings -->
+    <circle r="430" fill="none" stroke="#3a3a36" stroke-width="2"/>
+    <circle r="395" fill="none" stroke="#2a2a27" stroke-width="1" stroke-dasharray="3 9"/>
+    <circle r="250" fill="none" stroke="#3a3a36" stroke-width="2"/>
+    <circle r="110" fill="none" stroke="#5a4521" stroke-width="2"/>
+
+    <!-- links center -> ring 1 -> ring 2 -->
+    <g stroke="#e0a93f" stroke-width="3" opacity=".75" filter="url(#glow)" id="links"></g>
+
+    <!-- nodes -->
+    <g id="nodes"></g>
+
+    <!-- center -->
+    <circle r="62" fill="url(#core)" filter="url(#glow)"/>
+    <circle r="62" fill="none" stroke="#fff3cf" stroke-width="2" opacity=".6"/>
+    <path d="M0,-30 L9,-9 L30,0 L9,9 L0,30 L-9,9 L-30,0 L-9,-9 Z" fill="#2a1a05" opacity=".85"/>
+  </svg>
+</div>
+
+<script>
+  const NS = "http://www.w3.org/2000/svg";
+  const links = document.getElementById("links");
+  const nodes = document.getElementById("nodes");
+  function mk(tag, attrs, parent) {
+    const el = document.createElementNS(NS, tag);
+    for (const k in attrs) el.setAttribute(k, attrs[k]);
+    parent.appendChild(el);
+    return el;
+  }
+  const inner = 250, outer = 430;
+  const nInner = 8, nOuter = 16;
+  for (let i = 0; i < nInner; i++) {
+    const a = (i / nInner) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(a) * inner, y = Math.sin(a) * inner;
+    mk("line", { x1: 0, y1: 0, x2: x, y2: y }, links);
+  }
+  for (let i = 0; i < nOuter; i++) {
+    const a = (i / nOuter) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(a) * outer, y = Math.sin(a) * outer;
+    const ia = Math.round(i / 2) % nInner;
+    const aa = (ia / nInner) * Math.PI * 2 - Math.PI / 2;
+    mk("line", { x1: Math.cos(aa) * inner, y1: Math.sin(aa) * inner, x2: x, y2: y }, links);
+  }
+  for (let i = 0; i < nInner; i++) {
+    const a = (i / nInner) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(a) * inner, y = Math.sin(a) * inner;
+    mk("circle", { cx: x, cy: y, r: 30, fill: "#1b1710", stroke: "#e0a93f", "stroke-width": 4, filter: "url(#glow)" }, nodes);
+    mk("circle", { cx: x, cy: y, r: 11, fill: "#ffd47a" }, nodes);
+  }
+  for (let i = 0; i < nOuter; i++) {
+    const a = (i / nOuter) * Math.PI * 2 - Math.PI / 2;
+    const x = Math.cos(a) * outer, y = Math.sin(a) * outer;
+    mk("circle", { cx: x, cy: y, r: 22, fill: "#15130e", stroke: "#e0a93f", "stroke-width": 3, filter: "url(#glow)" }, nodes);
+    mk("circle", { cx: x, cy: y, r: 7, fill: "#ffd47a" }, nodes);
+  }
+</script>
+</body>
+</html>
